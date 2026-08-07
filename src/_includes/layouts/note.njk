@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+bodyClass: note
+isNote: true
+---
+<main>
+  <section class="o-wrapper  c-band">
+    <article class="c-post">
+      <header class="c-post__header">
+        <h2 class="c-post__title">{{ title }}</h2>
+        <div class="c-post__meta">
+          <time class="c-post__date" datetime="{{ page.date | isoDate }}">{{ page.date | dateLong }}</time>
+          {% if tags %}
+            <br>
+            <p class="c-post__tags">
+              {% for tag in tags %}
+                <a class="c-post__tag" href="/tags/{{ tag | slugify }}/">{{ tag }}</a>
+                <span class="c-post__tag-separator">/</span>
+              {% endfor %}
+            </p>
+          {% endif %}
+        </div>
+      </header>
+
+      <hr>
+
+      <div class="c-post__body">
+        {{ content | safe }}
+      </div>
+    </article>
+
+    <div class="c-band  link-unique">
+      <a href="/note/">All Notes</a>
+    </div>
+  </section>
+</main>

@@ -1,0 +1,101 @@
+/* ==========================================================================
+   #RESET
+   --------------------------------------------------------------------------
+   Replaces normalize.css plus inuitcss' generic.reset / generic.box-sizing /
+   generic.shared layers.
+   ========================================================================== */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+figure,
+ol,
+ul,
+dl,
+dd {
+  margin: 0;
+}
+
+/* Shared vertical rhythm — inuitcss put a single bottom margin on all the
+   block-level things so the baseline grid held together. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+blockquote,
+figure,
+ol,
+ul,
+dl,
+table,
+pre,
+hr,
+address {
+  margin-bottom: var(--unit);
+}
+
+ol,
+ul {
+  padding-left: var(--unit);
+}
+
+li > ol,
+li > ul {
+  margin-bottom: 0;
+}
+
+img,
+picture,
+svg,
+video {
+  max-width: 100%;
+  display: block;
+}
+
+img {
+  height: auto;
+  font-style: italic; /* styles the alt text if the image fails */
+}
+
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-razzmatazz);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

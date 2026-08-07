@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+permalink: /tags/index.html
+title: Tags
+heading: tags
+subtitle: Ways in.
+bodyClass: tags
+eleventyExcludeFromCollections: true
+---
+<main>
+  <section class="o-wrapper  c-band">
+    <ul class="c-post-list  o-list-bare">
+      {% for tag in collections.tagList %}
+        <li class="c-post-list__item">
+          <span class="c-post-list__date  c-post-list__date--full">{{ tag.notes.length }}</span>
+          <a href="/tags/{{ tag.name | slugify }}/">{{ tag.name }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+</main>

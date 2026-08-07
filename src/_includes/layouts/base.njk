@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="{{ site.language }}">
+  <head>
+    {% include "partials/meta.njk" %}
+  </head>
+  <body class="{{ bodyClass or 'page' }}">
+    {% include "partials/header.njk" %}
+
+    {{ content | safe }}
+
+    {% include "partials/cta.njk" %}
+    {% include "partials/footer.njk" %}
+
+    <script src="/js/nav.js" defer></script>
+  </body>
+</html>

@@ -1,0 +1,37 @@
+---
+layout: layouts/base.njk
+title: All Notes
+heading: All Notes
+subtitle: Stuff I've written down so I don't forget. Maybe others will find it useful as well.
+bodyClass: note
+eleventyExcludeFromCollections: true
+---
+{% import "partials/icons.njk" as icons %}
+
+<main>
+  <section class="o-wrapper  c-band">
+    <div class="c-post-list-intro">
+      <p>I have written {{ collections.notes.length }} notes on this site. Find a
+      reverse-chronological list of them here.</p>
+
+      <a class="c-btn  c-btn--small  c-btn--icon" href="/note/index.xml">
+        <span>Subscribe{{ icons.rss() }}</span>
+      </a>
+    </div>
+
+    {% for group in collections.notes | groupByYear %}
+      <h2 class="c-heading-sub">{{ group.year }}</h2>
+      <ul class="c-post-list  o-list-bare">
+        {% for note in group.posts %}
+          <li class="c-post-list__item">
+            <time class="u-hide  u-display-inline-block@tablet  c-post-list__date  c-post-list__date--full"
+                  datetime="{{ note.date | isoDate }}">{{ note.date | dateMonthDay }}</time>
+            <time class="u-hide@tablet  c-post-list__date  c-post-list__date--short"
+                  datetime="{{ note.date | isoDate }}">{{ note.date | dateShort }}</time>
+            <a href="{{ note.url }}">{{ note.data.title }}</a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% endfor %}
+  </section>
+</main>

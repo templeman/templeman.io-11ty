@@ -1,0 +1,78 @@
+/* ==========================================================================
+   #OBJECTS
+   --------------------------------------------------------------------------
+   Layout primitives. The old build pulled a general-purpose flex grid plus a
+   fractional width utility system (u-1/2@desktop and friends) out of
+   inuit-flexgrid; only five layouts ever used it, so each one is now an
+   explicit grid instead.
+   ========================================================================== */
+
+/* Wrapper ---------------------------------------------------------------- */
+
+.o-wrapper {
+  max-width: var(--wrapper);
+  margin-inline: auto;
+  padding-inline: var(--unit);
+}
+
+.o-wrapper--large {
+  max-width: var(--wrapper-large);
+}
+
+.o-wrapper--center {
+  text-align: center;
+}
+
+@media (min-width: 1300px) {
+  .o-wrapper--full {
+    max-width: none;
+  }
+}
+
+/* Lists ------------------------------------------------------------------ */
+
+.o-list-bare {
+  list-style: none;
+  margin-left: 0;
+  padding-left: 0;
+}
+
+/* Grids ------------------------------------------------------------------ */
+
+.o-grid {
+  display: grid;
+  gap: var(--unit);
+}
+
+/* The six "Stuff I Do" modules: one up, two up at tablet, three up at desktop.
+   Row gap stays 0 — .c-icon-module carries its own bottom margin, the way it
+   did under the old flex grid. Text alignment is inherited from
+   .o-wrapper--center on the section. */
+.o-grid--services {
+  gap: 0 var(--unit-large);
+}
+
+@media (min-width: 740px) {
+  .o-grid--services {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 980px) {
+  .o-grid--services {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Footer: three columns of equal width once there's room for them. */
+.o-grid--foot {
+  grid-auto-flow: row;
+}
+
+@media (min-width: 740px) {
+  .o-grid--foot {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    align-items: center;
+  }
+}

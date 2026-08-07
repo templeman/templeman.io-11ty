@@ -1,0 +1,31 @@
+{# Inline SVGs, previously pasted directly into the Hugo templates. The RSS
+   mark originally shipped three extra display:none groups; only the visible
+   one is kept here. #}
+
+{% macro logomark() %}
+<svg class="c-site-nav-head__logo" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 94.2 94.22" role="img" aria-label="Templeman Creative">
+  <polygon points="0 33.34 0 94.22 94.2 94.22 94.2 33.34 66.66 33.34 66.66 66.68 27.54 66.68 27.54 33.34 0 33.34" fill="#ffeedb"/>
+  <polygon points="94.2 0 0 0 0 27.54 33.33 27.54 33.33 60.88 60.87 60.88 60.87 27.54 94.2 27.54 94.2 0" fill="#e30053"/>
+</svg>
+{% endmacro %}
+
+{% macro rss() %}
+<svg fill="#FFFFFF" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <circle cx="24.512" cy="75.486" r="8.997"/>
+  <path d="M15.519,39.506v11.992c18.186,0,32.983,14.797,32.983,32.984h11.994C60.496,59.682,40.314,39.506,15.519,39.506z"/>
+  <path d="M15.519,15.518v11.994c31.413,0,56.968,25.556,56.968,56.971h11.995C84.481,46.456,53.546,15.518,15.519,15.518z"/>
+</svg>
+{% endmacro %}
+
+{% macro envelope() %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+  <path fill="#FFFFFF" d="M4.523,38.516L25.1,54.501L25.056,77l16.407-10.872l-5.798-5.514L58.439,77L95,19.571L4.523,38.516z M86.883,24.992L36.895,56.918L28.743,70.77l0.127-17.597L86.883,24.992z"/>
+</svg>
+{% endmacro %}
+
+{% macro arrow() %}
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36.1 25.8" aria-hidden="true" focusable="false">
+  <line fill="none" stroke="#FFFFFF" stroke-width="3" stroke-miterlimit="10" x1="0" y1="12.9" x2="34" y2="12.9"/>
+  <polyline fill="none" stroke="#FFFFFF" stroke-width="3" stroke-miterlimit="10" points="22.2,1.1 34,12.9 22.2,24.7"/>
+</svg>
+{% endmacro %}

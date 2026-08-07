@@ -1,0 +1,11 @@
+{% import "partials/icons.njk" as icons %}
+
+<div class="cta">
+  <div class="o-wrapper  o-wrapper--large">
+    <h4>{{ home.cta.heading }}</h4>
+    <p>{{ home.cta.body | safe }}</p>
+    <a class="c-btn  c-btn--icon" href="mailto:{{ site.email }}">
+      <span>{{ home.cta.label }}{{ icons.envelope() }}</span>
+    </a>
+  </div>
+</div>

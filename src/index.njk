@@ -1,0 +1,38 @@
+---
+layout: layouts/base.njk
+title: Templeman Creative
+heading: ""
+subtitle: Hi, I'm Sam. I code, write, and draw in no particular order.
+bodyClass: home
+eleventyExcludeFromCollections: true
+---
+<main>
+  <div class="homepage-content">
+    <div class="c-band">
+      <section class="o-wrapper  o-wrapper--large  o-wrapper--center">
+        <h2 class="c-heading-main">{{ home.services.heading }}</h2>
+        <div class="o-grid  o-grid--services">
+          {% for item in home.services.items %}
+            <div class="c-icon-module">
+              <img src="/img/{{ item.icon }}" alt="" width="64" height="64">
+              <h3 class="c-icon-module__title">{{ item.title }}</h3>
+              <p class="c-icon-module__body">{{ item.body }}</p>
+            </div>
+          {% endfor %}
+        </div>
+      </section>
+    </div>
+
+    <div class="c-band--large">
+      <section class="o-wrapper  o-wrapper--large">
+        <h2 class="c-heading-main">{{ home.about.heading }}</h2>
+        <div class="c-about__body">
+          {% for paragraph in home.about.paragraphs %}
+            <p>{{ paragraph }}</p>
+          {% endfor %}
+          <p class="spoon-icon">{{ home.about.closer }}</p>
+        </div>
+      </section>
+    </div>
+  </div>
+</main>

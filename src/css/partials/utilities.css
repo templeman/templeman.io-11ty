@@ -1,0 +1,42 @@
+/* ==========================================================================
+   #UTILITIES
+   --------------------------------------------------------------------------
+   The four responsive display helpers the markup actually uses, replacing the
+   inuit-displays package. `!important` is intentional — these have to beat
+   component rules such as `.page-foot .o-grid__cell { display: none }`.
+   Order matters: `u-hide` is overridden by the breakpoint-scoped rules below.
+   ========================================================================== */
+
+.u-hide {
+  display: none !important;
+}
+
+.u-show\@mobile {
+  display: block !important;
+}
+
+@media (min-width: 740px) {
+  .u-hide\@tablet {
+    display: none !important;
+  }
+
+  .u-show\@tablet {
+    display: block !important;
+  }
+
+  .u-display-inline-block\@tablet {
+    display: inline-block !important;
+  }
+}
+
+.u-hidden-visually {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}

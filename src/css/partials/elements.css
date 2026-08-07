@@ -1,0 +1,174 @@
+/* ==========================================================================
+   #ELEMENTS
+   --------------------------------------------------------------------------
+   Bare element styles. Markdown content has no classes to hook onto, so the
+   content-level typography lives here.
+   ========================================================================== */
+
+html {
+  /* 21px base — 131.25% of the 16px default, so user zoom still applies. */
+  font-size: 131.25%;
+  line-height: 1.5714; /* 33 / 21 */
+  overflow-x: hidden; /* elements are deliberately pushed off-canvas */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-serif);
+  color: var(--color-violet);
+  background-color: var(--color-white);
+}
+
+/* Headings --------------------------------------------------------------- */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+}
+
+h1 {
+  font-size: 2.7619rem; /* 58px */
+  line-height: 1.1379;
+}
+
+h2 {
+  font-size: 1.2381rem; /* 26px */
+  line-height: 1.2692;
+}
+
+h3 {
+  font-size: 1.0476rem; /* 22px */
+  line-height: 1.5;
+  padding-top: var(--unit);
+  font-weight: 600;
+}
+
+h4 {
+  font-size: 0.9524rem; /* 20px */
+}
+
+h5 {
+  font-size: 0.8571rem; /* 18px */
+}
+
+h6 {
+  font-size: 0.7619rem; /* 16px */
+}
+
+/* Links ------------------------------------------------------------------ */
+
+a {
+  color: var(--color-razzmatazz);
+  text-decoration: none;
+
+  &:hover {
+    border-bottom: 2px solid;
+  }
+}
+
+/* Text ------------------------------------------------------------------- */
+
+strong,
+b,
+dt {
+  font-weight: 700;
+}
+
+var {
+  font-family: "Hoefler Text", Georgia, serif;
+  font-style: italic;
+  line-height: 1;
+}
+
+del {
+  opacity: 0.75;
+}
+
+ins {
+  border-bottom: none;
+}
+
+hr {
+  border: none;
+  border-bottom: 1px solid var(--color-violet);
+  margin-bottom: var(--unit-large);
+}
+
+blockquote {
+  padding-left: var(--unit-small);
+  border-left: 3px solid var(--color-white-lilac);
+}
+
+/* Code ------------------------------------------------------------------- */
+
+code,
+kbd,
+samp {
+  font-family: Menlo, Monaco, "Courier New", Courier, monospace;
+  font-size: 0.6667rem; /* 14px */
+  background-color: var(--color-white-lilac);
+  border-radius: var(--radius);
+  padding: 0.2em 0.4em;
+  font-weight: 600;
+}
+
+pre {
+  font-family: "Source Code Pro", Menlo, Monaco, monospace;
+  font-size: 0.6190rem; /* 13px */
+  line-height: 1.5;
+  background: #272b2d;
+  color: #d0d4d7;
+  padding: var(--unit);
+  border-radius: var(--radius);
+  overflow: auto;
+  white-space: pre-wrap;
+
+  & code {
+    background: none;
+    color: inherit;
+    padding: 0;
+    font-size: inherit;
+    font-weight: 500;
+  }
+}
+
+/* Tables ----------------------------------------------------------------- */
+
+table {
+  margin: var(--unit-large) 0;
+  font-size: 0.6190rem; /* 13px */
+  line-height: 1.5;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 10px 15px;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 700;
+  color: var(--color-gray);
+  border-bottom: 1px solid #dadadc;
+  white-space: nowrap;
+}
+
+td {
+  border-top: 1px solid #eaeaea;
+}
+
+tr:nth-child(odd) > td {
+  background: #fcfcfc;
+}
+
+/* Content images --------------------------------------------------------- */
+
+.c-post__body img {
+  border-radius: var(--radius);
+  margin-bottom: var(--unit);
+}

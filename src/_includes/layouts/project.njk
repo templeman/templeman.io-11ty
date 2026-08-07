@@ -1,0 +1,34 @@
+---
+layout: layouts/base.njk
+---
+{#- These single pages aren't linked from anywhere (the /projects/ index renders
+    each project inline), but Hugo published them and they stay in the sitemap,
+    so they get a real page rather than a bare wall of text. Hugo reused the
+    note template here, which put a meaningless post date and an "All Notes"
+    link on every project; both are dropped. -#}
+<main>
+  <section class="o-wrapper  c-band">
+    <article class="c-post">
+      <header class="c-post__header">
+        <h2 class="c-post__title">{{ title }}</h2>
+        <div class="c-post__meta">
+          <p class="c-post__tags">{{ category }}</p>
+        </div>
+      </header>
+
+      <hr>
+
+      <div class="c-post__body">
+        {{ content | safe }}
+
+        {% if link %}
+          <p><a class="c-btn" href="{{ link }}">Visit Live</a></p>
+        {% endif %}
+      </div>
+    </article>
+
+    <div class="c-band  link-unique">
+      <a href="/projects/">All Projects</a>
+    </div>
+  </section>
+</main>

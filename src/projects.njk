@@ -1,0 +1,48 @@
+---
+layout: layouts/base.njk
+title: Projects
+heading: projects
+subtitle: Stuff I've been working on.
+bodyClass: projects
+eleventyExcludeFromCollections: true
+---
+{% import "partials/icons.njk" as icons %}
+
+<main>
+  {% for project in collections.projects %}
+    {#- Hugo alternated these with a Scratch counter: odd entries (1-based) got
+        the tinted band and the reversed layout. -#}
+    {% set reversed = loop.index0 % 2 == 0 %}
+
+    <div class="c-band  c-band--large{% if reversed %}  c-band--tint{% endif %}">
+      <div class="o-wrapper  o-wrapper--large  o-wrapper--full">
+        <div class="c-project{% if reversed %}  c-project--reverse{% endif %}  {{ project.data.class }}">
+
+          <div class="c-project__image{% if reversed and project.data.offset %}  c-project__image--offset{% endif %}">
+            {% if project.data.image %}
+              <img src="/img/{{ project.data.image }}" alt="{{ project.data.title }}" loading="lazy">
+            {% endif %}
+          </div>
+
+          <div class="c-project__body">
+            <h2 class="c-project__title">{{ project.data.title }}</h2>
+            <p class="c-project__category">{{ project.data.category }}</p>
+
+            {{ project.content | safe }}
+
+            {% if project.data.link %}
+              {% if reversed %}
+                <a class="c-btn  c-btn--icon" href="{{ project.data.link }}">
+                  <span>Visit Live{{ icons.arrow() }}</span>
+                </a>
+              {% else %}
+                <a class="c-btn" href="{{ project.data.link }}">Visit Live</a>
+              {% endif %}
+            {% endif %}
+          </div>
+
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</main>

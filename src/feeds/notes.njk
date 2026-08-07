@@ -1,0 +1,29 @@
+---
+permalink: /note/index.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Notes on {{ site.title }}</title>
+    <link>{{ "/note/" | absoluteUrl(site.url) }}</link>
+    <description>Stuff I've written down so I don't forget.</description>
+    <language>{{ site.language }}</language>
+    <atom:link href="{{ "/note/index.xml" | absoluteUrl(site.url) }}" rel="self" type="application/rss+xml" />
+    {%- if collections.notes | length %}
+    <lastBuildDate>{{ collections.notes | getNewestCollectionItemDate | dateToRfc822 }}</lastBuildDate>
+    {%- endif %}
+    {%- for note in collections.notes %}
+    <item>
+      <title>{{ note.data.title }}</title>
+      <link>{{ note.url | absoluteUrl(site.url) }}</link>
+      <guid isPermaLink="true">{{ note.url | absoluteUrl(site.url) }}</guid>
+      <pubDate>{{ note.date | dateToRfc822 }}</pubDate>
+      {%- for tag in note.data.tags %}
+      <category>{{ tag }}</category>
+      {%- endfor %}
+      <description>{{ note.content | htmlToAbsoluteUrls(note.url | absoluteUrl(site.url)) }}</description>
+    </item>
+    {%- endfor %}
+  </channel>
+</rss>

@@ -1,0 +1,49 @@
+<div class="social__items--icons  u-hide@tablet">
+  <ul class="o-list-bare">
+    {% for name, url in site.social %}
+      <li>
+        <a class="symbol" href="{{ url }}" rel="me">
+          <img src="/img/social.svg#{{ name }}" width="42.5" height="51.2" alt="{{ name | capitalize }}">
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+</div>
+
+<footer class="page-foot">
+  <div class="o-wrapper  o-wrapper--large">
+    <div class="o-grid  o-grid--foot">
+      <div class="o-grid__cell  u-show@tablet">
+        <nav class="site-nav-foot">
+          <ul class="site-nav-foot__list">
+            {% for item in site.menu %}
+              <li class="site-nav-foot__item">
+                <a class="site-nav-foot__link{% if page.url == item.url %}  active{% endif %}"
+                   href="{{ item.url }}">{{ item.name }}</a>
+              </li>
+            {% endfor %}
+          </ul>
+        </nav>
+      </div>
+
+      <div class="o-grid__cell  u-show@tablet">
+        <div class="social">
+          <div class="social__items--links">
+            <ul class="o-list-bare">
+              {% for name, url in site.social %}
+                <li><a href="{{ url }}" rel="me">{{ name }}</a></li>
+              {% endfor %}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="o-grid__cell  u-show@mobile">
+        <div class="site-meta">
+          <span class="site-meta__item"><a href="/colophon/">Colophon</a></span>
+          <span class="site-meta__item">&copy; {{ site.copyright }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

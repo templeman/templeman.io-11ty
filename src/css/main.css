@@ -1,0 +1,14 @@
+/* ==========================================================================
+   templeman.io
+   --------------------------------------------------------------------------
+   Layered roughly the way the old inuitcss build was — settings, reset,
+   elements, objects, components, utilities — but with no framework
+   underneath. Bundled and minified by LightningCSS at build time.
+   ========================================================================== */
+
+@import "partials/settings.css";
+@import "partials/reset.css";
+@import "partials/elements.css";
+@import "partials/objects.css";
+@import "partials/components.css";
+@import "partials/utilities.css";

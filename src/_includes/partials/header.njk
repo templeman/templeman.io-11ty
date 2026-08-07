@@ -1,0 +1,37 @@
+{% import "partials/icons.njk" as icons %}
+
+<header class="site-header">
+  <div class="headroom">
+    <div class="o-wrapper  o-wrapper--large">
+      <nav class="c-site-nav-head">
+        {% if page.url != "/" %}
+          <a href="/" class="c-site-nav-head__home-link" aria-label="Home">
+            {{ icons.logomark() }}
+          </a>
+        {% endif %}
+        <ul class="c-site-nav-head__list">
+          {% for item in site.menu %}
+            <li class="c-site-nav-head__item">
+              <a class="c-site-nav-head__link{% if page.url == item.url %}  active{% endif %}"
+                 href="{{ item.url }}">{{ item.name }}</a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+    </div>
+  </div>
+
+  <div class="c-title-page  o-wrapper">
+    {% if page.url == "/" %}
+      <h1 class="c-heading-page  c-heading-page--home">
+        <img src="/img/logo-templeman-creative-horizontal.svg" alt="Templeman Creative">
+      </h1>
+    {% else %}
+      <h1 class="c-heading-page">{{ heading if heading is defined else title }}</h1>
+    {% endif %}
+
+    {% if subtitle %}
+      <p class="c-subtitle-page">{{ subtitle }}</p>
+    {% endif %}
+  </div>
+</header>
