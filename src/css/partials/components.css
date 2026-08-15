@@ -1,11 +1,11 @@
 /* ==========================================================================
-   #COMPONENTS
+   # COMPONENTS
    --------------------------------------------------------------------------
    Ported from static-src/scss/components/ in the Hugo build. Breakpoints are
    plain media queries at 740 / 980 / 1300px, matching the old sass-mq map.
    ========================================================================== */
 
-/* #BANDS ================================================================== */
+/* # BANDS ================================================================== */
 
 .c-band {
   padding-block: var(--unit-large);
@@ -19,7 +19,7 @@
   background-color: var(--color-white-lilac);
 }
 
-/* #BUTTONS ================================================================ */
+/* # BUTTONS ================================================================ */
 
 .c-btn {
   position: relative;
@@ -32,6 +32,7 @@
   background-color: var(--color-razzmatazz);
   font-family: var(--font-sans);
   font-size: 0.8571rem; /* 18px */
+  line-height: 1.8333;
   font-weight: 600;
   text-align: center;
   cursor: pointer;
@@ -95,6 +96,7 @@
   border: 15px solid var(--color-white);
   border-radius: 18px;
   font-size: 0.6667rem; /* 14px */
+  line-height: 2.3571;
   text-transform: uppercase;
 
   &:hover,
@@ -104,7 +106,7 @@
   }
 }
 
-/* #CTA ==================================================================== */
+/* # CTA ==================================================================== */
 
 .cta {
   padding-block: var(--unit-huge);
@@ -114,6 +116,7 @@
 
   & h4 {
     font-size: 1.3333rem; /* 28px */
+    line-height: 1.1786;
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -130,7 +133,7 @@
   }
 }
 
-/* #HEADINGS =============================================================== */
+/* # HEADINGS =============================================================== */
 
 .c-title-page {
   margin-block: var(--unit-huge);
@@ -148,13 +151,13 @@
 
 /* On the home page the logo stands in for the heading text. The extra bottom
    margin preserves the spacing the old (empty) h1 produced. */
-.c-heading-page--home {
-  margin-bottom: var(--unit-huge);
-
-  & img {
-    margin-inline: auto;
-  }
-}
+/* .c-heading-page--home { */
+/*   margin-bottom: var(--unit-huge); */
+/**/
+/*   & img { */
+/*     margin-inline: auto; */
+/*   } */
+/* } */
 
 .c-subtitle-page {
   position: relative;
@@ -215,14 +218,15 @@
 
 .link-unique {
   font-family: var(--font-sans);
-  font-size: 0.6190rem; /* 13px */
+  font-size: 0.619rem; /* 13px */
+  line-height: 2.5385;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-align: center;
   text-transform: uppercase;
 }
 
-/* #PAGE-HEAD ============================================================== */
+/* # PAGE-HEAD ============================================================== */
 
 .site-header {
   padding-top: 271px;
@@ -238,7 +242,7 @@
   }
 }
 
-/* #SITE-NAV =============================================================== */
+/* # SITE-NAV =============================================================== */
 
 .headroom {
   position: fixed;
@@ -262,6 +266,7 @@
   padding-block: var(--unit-large);
   font-family: var(--font-sans);
   font-size: 0.9524rem; /* 20px */
+  line-height: 1.65;
   text-transform: uppercase;
 }
 
@@ -320,10 +325,11 @@
 
   .c-site-nav-head__link {
     font-size: 0.7619rem; /* 16px */
+    line-height: 2.0625;
   }
 }
 
-/* #PAGE-FOOT ============================================================== */
+/* # PAGE-FOOT ============================================================== */
 
 .page-foot {
   padding-block: calc(var(--unit) / 2);
@@ -332,6 +338,7 @@
   color: var(--color-white-lilac);
   font-family: var(--font-sans);
   font-size: 0.5714rem; /* 12px */
+  line-height: 2.75;
   font-weight: 400;
   text-transform: uppercase;
 
@@ -408,7 +415,7 @@
   }
 }
 
-/* #POST-LIST ============================================================== */
+/* # POST-LIST ============================================================== */
 
 .c-post-list-intro {
   position: relative;
@@ -441,7 +448,7 @@
   min-width: 120px;
 }
 
-/* #POST =================================================================== */
+/* # POST =================================================================== */
 
 .c-post__header {
   font-family: var(--font-sans);
@@ -451,6 +458,7 @@
 .c-post__title {
   color: var(--color-violet);
   font-size: 1.4286rem; /* 30px */
+  line-height: 1.1;
   font-weight: 600;
 }
 
@@ -460,6 +468,7 @@
 
 .c-post__date {
   font-size: 0.7619rem; /* 16px */
+  line-height: 2.0625;
   font-weight: 500;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -467,6 +476,7 @@
 
 .c-post__tags {
   font-size: 0.5714rem; /* 12px */
+  line-height: 2.75;
   font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
@@ -483,10 +493,11 @@
 @media (min-width: 740px) {
   .c-post__date {
     font-size: 0.8571rem; /* 18px */
+    line-height: 1.8333;
   }
 }
 
-/* #PROJECT ================================================================ */
+/* # PROJECT ================================================================ */
 
 .c-project {
   display: grid;
@@ -494,6 +505,7 @@
 
   & p {
     font-size: 0.8571rem; /* 18px */
+    line-height: 1.8333;
   }
 }
 
@@ -521,6 +533,7 @@
   color: var(--color-maroon-flush);
   font-family: var(--font-sans);
   font-size: 0.7619rem; /* 16px */
+  line-height: 2.0625;
   font-weight: 600;
   text-transform: uppercase;
   text-align: center;
@@ -552,7 +565,7 @@
   }
 }
 
-/* #ICON-MODULE ============================================================ */
+/* # ICON-MODULE ============================================================ */
 
 .c-icon-module {
   margin-bottom: var(--unit-large);
@@ -565,15 +578,17 @@
 .c-icon-module__title {
   color: var(--color-maroon-flush);
   font-size: 1.3333rem; /* 28px */
+  line-height: 1.1786;
   font-weight: 600;
   text-transform: uppercase;
 }
 
 .c-icon-module__body {
   font-size: 0.8571rem; /* 18px */
+  line-height: 1.8333;
 }
 
-/* #ABOUT ================================================================== */
+/* # ABOUT ================================================================== */
 
 @media (min-width: 740px) {
   .c-about__body {
