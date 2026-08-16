@@ -20,9 +20,9 @@ flavors featuring everything from [zombies](http://www.zombieipsum.com/) to
 and some basic programming skills can create an ipsum of their own, to the
 point where it has become a kind of "Hello World" exercise for developers
 wanting to experiment with Markov chains while giving a shout out to their
-favorite [place](http://www.maineripsum.com/),
+favorite [place](http://bavaria-ipsum.de/),
 [celebrity](https://www.bobrosslipsum.com/), or [television
-show](http://heisenbergipsum.com/).
+show](https://heisenbergipsum.com/).
 
 It's no surprise, then, that these lorem ipsum spin-offs come and go like the
 wind. Those who celebrated the lovingly crafted Lebowski Ipsum will be saddened
