@@ -1,5 +1,5 @@
 /* ==========================================================================
-   #RESET
+   # RESET
    --------------------------------------------------------------------------
    Replaces normalize.css plus inuitcss' generic.reset / generic.box-sizing /
    generic.shared layers.
@@ -68,7 +68,6 @@ video {
 }
 
 img {
-  height: auto;
   font-style: italic; /* styles the alt text if the image fails */
 }
 

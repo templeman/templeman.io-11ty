@@ -1,9 +1,9 @@
 /* ==========================================================================
-   #SETTINGS
+   # SETTINGS
    ========================================================================== */
 
 :root {
-  /* Brand palette (carried over verbatim from _settings.color.scss) */
+  /* Brand palette */
   --color-cream: #ffeedb;
   --color-white-lilac: #eeedf0;
   --color-downy: #61c9a8;

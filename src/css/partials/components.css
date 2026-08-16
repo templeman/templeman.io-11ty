@@ -1,8 +1,8 @@
 /* ==========================================================================
    # COMPONENTS
    --------------------------------------------------------------------------
-   Ported from static-src/scss/components/ in the Hugo build. Breakpoints are
-   plain media queries at 740 / 980 / 1300px, matching the old sass-mq map.
+     Breakpoints are plain media queries at 740 / 980 / 1300px,
+     matching the old sass-mq map.
    ========================================================================== */
 
 /* # BANDS ================================================================== */
@@ -148,16 +148,6 @@
   letter-spacing: 0.02em;
   text-transform: uppercase;
 }
-
-/* On the home page the logo stands in for the heading text. The extra bottom
-   margin preserves the spacing the old (empty) h1 produced. */
-/* .c-heading-page--home { */
-/*   margin-bottom: var(--unit-huge); */
-/**/
-/*   & img { */
-/*     margin-inline: auto; */
-/*   } */
-/* } */
 
 .c-subtitle-page {
   position: relative;
@@ -501,7 +491,8 @@
 
 .c-project {
   display: grid;
-  gap: var(--unit);
+  row-gap: 0;
+  column-gap: var(--unit);
 
   & p {
     font-size: 0.8571rem; /* 18px */
@@ -541,7 +532,10 @@
 
 @media (min-width: 980px) {
   .c-project {
-    grid-template-columns: 1fr 1fr;
+    /* minmax(0, 1fr), not plain 1fr: a bare 1fr track has an implicit
+       auto minimum, which lets an oversized image (max-width: none,
+       below) inflate its own column instead of just overflowing it. */
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
   }
 

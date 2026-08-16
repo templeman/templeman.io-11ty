@@ -1,5 +1,5 @@
 /* ==========================================================================
-   #ELEMENTS
+   # ELEMENTS
    --------------------------------------------------------------------------
    Bare element styles. Markdown content has no classes to hook onto, so the
    content-level typography lives here.
@@ -118,7 +118,7 @@ samp {
 
 pre {
   font-family: "Source Code Pro", Menlo, Monaco, monospace;
-  font-size: 0.6190rem; /* 13px */
+  font-size: 0.619rem; /* 13px */
   line-height: 1.5;
   background: #272b2d;
   color: #d0d4d7;
@@ -140,7 +140,7 @@ pre {
 
 table {
   margin: var(--unit-large) 0;
-  font-size: 0.6190rem; /* 13px */
+  font-size: 0.619rem; /* 13px */
   line-height: 1.5;
 }
 
