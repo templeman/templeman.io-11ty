@@ -6,7 +6,7 @@ image: essia-health.svg
 class: essia-health
 ---
 
-While working as lead designer at [McClenahan Bruer](https://www.mcbru.com/), I
+While working as lead designer at McClenahan Bruer (now [Publitek](https://www.publitek.com/)), I
 participated in a number of branding projects. One of these involved a complete
 re-brand of local healthcare startup Scribes STAT. I created the new company
 logo, internally referred to as "Empathetic E", and honed a fresh set of brand
