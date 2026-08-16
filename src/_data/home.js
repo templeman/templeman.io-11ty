@@ -1,7 +1,5 @@
 /**
- * Copy for the two fixed bands on the home page. These were hardcoded in the
- * Hugo partials `stuff-i-do.html` and `about-me.html`; keeping them as data
- * makes them editable without touching templates.
+ * Copy for the two fixed bands plus the cta on the home page.
  */
 export default {
   services: {
@@ -51,7 +49,7 @@ export default {
 
   cta: {
     heading: "Say Hi",
-    body: "I am currently unavailable for freelance work.<br>However, if you want to talk to me about a project, or just fancy saying hi, please do get in touch.",
+    body: "I am currently available for freelance work.<br>If you'd like to talk to me about a project, or just fancy saying hi, please do get in touch.",
     label: "Message Me",
   },
 };
