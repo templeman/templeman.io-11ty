@@ -40,7 +40,6 @@
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="{{ pageTitle }}">
 <meta name="twitter:description" content="{{ pageDescription }}">
-<meta name="twitter:site" content="{{ site.twitterHandle }}">
 
 <script type="application/ld+json">
 {{ {
@@ -50,6 +49,6 @@
   "description": site.bio,
   "url": site.url,
   "email": site.email,
-  "sameAs": [site.social.github, site.social.twitter, site.social.linkedin]
+  "sameAs": [site.social.github, site.social.bluesky, site.social.linkedin]
 } | dump | safe }}
 </script>

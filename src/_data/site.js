@@ -26,7 +26,6 @@ export default {
   description: "Sam Templeman is a full-stack web designer in Portland, Oregon",
   bio: "Full-stack web designer in Portland, Oregon.",
   email: "sam@templeman.io",
-  twitterHandle: "@samueltempleman",
   copyright: toRoman(new Date().getFullYear()),
 
   menu: [
@@ -37,7 +36,7 @@ export default {
 
   social: {
     github: "https://github.com/templeman",
-    twitter: "https://twitter.com/samueltempleman",
+    bluesky: "https://bsky.app/profile/templeman.io",
     linkedin: "https://www.linkedin.com/in/samtempleman/",
   },
 };
