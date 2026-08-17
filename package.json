@@ -5,6 +5,7 @@
   "author": "Sam Templeman",
   "license": "ISC",
   "type": "module",
+  "packageManager": "pnpm@11.20.0",
   "browserslist": [
     "defaults"
   ],
