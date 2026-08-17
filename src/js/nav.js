@@ -1,8 +1,7 @@
 /**
  * Hide the nav bar on downward scroll, reveal it on upward scroll.
  *
- * Replaces headroom.js (and the jQuery it was loaded alongside). The class
- * contract is unchanged, so the existing CSS transforms still apply:
+ * Replaces headroom.js (and the jQuery it was loaded alongside).
  *   .headroom--pinned    -> translateY(0)
  *   .headroom--unpinned  -> translateY(-100%)
  */

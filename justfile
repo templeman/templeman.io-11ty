@@ -7,5 +7,4 @@ build:
 clean:
   rm -rf _site
 
-deploy: build
-  rsync -avz --delete _site/ templeman@templeman.io:/var/www/templeman.io/public/
+# deploy: Netlify will automatically deploy when pushed to `main` branch.

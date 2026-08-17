@@ -4,14 +4,20 @@ import rssPlugin from "@11ty/eleventy-plugin-rss";
 
 const cssTargets = browserslistToTargets(browserslist("defaults"));
 
-/**
- * Month names for the date filters. The Hugo site formatted dates with Go
- * layouts ("January 2, 2006", "January 2", "01.02"); these reproduce those
- * three formats without pulling in a date library.
- */
+// Month names for the date filters.
 const MONTHS = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "January",
+  "February",
+  "March",
+  "April",
+  "May",
+  "June",
+  "July",
+  "August",
+  "September",
+  "October",
+  "November",
+  "December",
 ];
 
 const pad = (n) => String(n).padStart(2, "0");
@@ -51,11 +57,12 @@ export default function (eleventyConfig) {
 
   /* -------------------------------------------------------- collections -- */
 
+  // Notes ordered newest-first on /note/.
   eleventyConfig.addCollection("notes", (api) =>
     api.getFilteredByGlob("src/notes/*.md").sort((a, b) => b.date - a.date),
   );
 
-  // Hugo ordered projects newest-first on /projects/; keep that.
+  // Projects ordered newest-first on /projects/.
   eleventyConfig.addCollection("projects", (api) =>
     api.getFilteredByGlob("src/projects/*.md").sort((a, b) => b.date - a.date),
   );
@@ -83,6 +90,8 @@ export default function (eleventyConfig) {
 
   /* ------------------------------------------------------------ filters -- */
 
+  // Prepare date formats
+
   // "January 2, 2006"
   eleventyConfig.addFilter("dateLong", (date) => {
     const d = new Date(date);
@@ -105,7 +114,7 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString());
 
-  // Replaces Hugo's `GroupByDate "2006"` on the notes list.
+  // Group by year on the notes list.
   eleventyConfig.addFilter("groupByYear", (posts) => {
     const byYear = new Map();
 

@@ -10,15 +10,15 @@ eleventyExcludeFromCollections: true
 
 <main>
   {% for project in collections.projects %}
-    {#- Hugo alternated these with a Scratch counter: odd entries (1-based) got
-        the tinted band and the reversed layout. -#}
+
+    {#- Odd entries (1-based) get the tinted band and the reversed layout. -#}
     {% set reversed = loop.index0 % 2 == 0 %}
 
     <div class="c-band  c-band--large{% if reversed %}  c-band--tint{% endif %}">
       <div class="o-wrapper  o-wrapper--large  o-wrapper--full">
         <div class="c-project{% if reversed %}  c-project--reverse{% endif %}  {{ project.data.class }}">
 
-          <div class="c-project__image{% if reversed and project.data.offset %}  c-project__image--offset{% endif %}">
+          <div class="c-project__image">
             {% if project.data.image %}
               <img src="/img/{{ project.data.image }}" alt="{{ project.data.title }}" loading="lazy">
             {% endif %}
