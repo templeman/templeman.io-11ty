@@ -15,11 +15,11 @@
     "clean": "rm -rf _site"
   },
   "dependencies": {
-    "@11ty/eleventy": "^3.1.6",
-    "@11ty/eleventy-plugin-rss": "^3.0.0",
+    "@11ty/eleventy": "^3.1.8",
+    "@11ty/eleventy-plugin-rss": "^3.1.0",
     "lightningcss": "^1.33.0"
   },
   "devDependencies": {
-    "browserslist": "^4.28.7"
+    "browserslist": "^4.29.5"
   }
 }
