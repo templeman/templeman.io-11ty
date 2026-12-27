@@ -8,18 +8,8 @@ eleventyExcludeFromCollections: true
   {%- if item.url and not item.data.eleventyExcludeFromCollections %}
   <url>
     <loc>{{ item.url | absoluteUrl(site.url) }}</loc>
-    <lastmod>{{ item.date | isoDate }}</lastmod>
+    <lastmod>{{ item | sitemapLastmod(collections) }}</lastmod>
   </url>
   {%- endif %}
-  {%- endfor %}
-  {%- for staticUrl in ["/", "/projects/", "/note/", "/colophon/", "/tags/"] %}
-  <url>
-    <loc>{{ staticUrl | absoluteUrl(site.url) }}</loc>
-  </url>
-  {%- endfor %}
-  {%- for tag in collections.tagList %}
-  <url>
-    <loc>{{ ("/tags/" + (tag.name | slugify) + "/") | absoluteUrl(site.url) }}</loc>
-  </url>
   {%- endfor %}
 </urlset>

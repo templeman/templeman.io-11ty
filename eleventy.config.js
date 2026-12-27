@@ -122,6 +122,17 @@ export default function (eleventyConfig) {
 
   eleventyConfig.addFilter("isoDate", (date) => new Date(date).toISOString());
 
+  // A listing page changes whenever an item it lists does, not only when its
+  // own template is committed, so its lastmod is the later of the two. Tag
+  // pages list their tag's notes; other listing pages name a collection with
+  // `sitemapLastmodFrom` in front matter.
+  eleventyConfig.addFilter("sitemapLastmod", (item, collections) => {
+    const listed =
+      item.data.tag?.notes ?? collections[item.data.sitemapLastmodFrom] ?? [];
+    const times = [item.date, ...listed.map((entry) => entry.date)];
+    return new Date(Math.max(...times)).toISOString();
+  });
+
   // Group by year on the notes list.
   eleventyConfig.addFilter("groupByYear", (posts) => {
     const byYear = new Map();

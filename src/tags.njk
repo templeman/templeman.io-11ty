@@ -3,7 +3,7 @@ pagination:
   data: collections.tagList
   size: 1
   alias: tag
-  addAllPagesToCollections: false
+  addAllPagesToCollections: true
 layout: layouts/base.njk
 bodyClass: tags
 heading: tags
@@ -11,7 +11,6 @@ eleventyComputed:
   title: "Notes tagged “{{ tag.name }}”"
   permalink: "/tags/{{ tag.name | slugify }}/index.html"
   subtitle: "{{ tag.notes.length }} note{% if tag.notes.length != 1 %}s{% endif %} tagged “{{ tag.name }}”."
-eleventyExcludeFromCollections: true
 ---
 <main>
   <section class="o-wrapper  c-band">
