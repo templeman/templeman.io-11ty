@@ -23,7 +23,15 @@ const MONTHS = [
 const pad = (n) => String(n).padStart(2, "0");
 
 export default function (eleventyConfig) {
-  eleventyConfig.addPlugin(rssPlugin);
+  // Feed dates (dateToRfc822) render in UTC regardless of the build machine's
+  // zone, so local and Netlify builds produce identical feeds.
+  eleventyConfig.addPlugin(rssPlugin, { timeZone: "UTC" });
+
+  // Pages without a front matter `date` (colophon, 404, index pages) take the
+  // date of their last commit, rather than the file creation time, which is
+  // the build time on a fresh Netlify checkout. Front matter dates on notes
+  // and projects still win in the data cascade.
+  eleventyConfig.addGlobalData("date", "git Last Modified");
 
   // The CSS entry point imports from css/partials/. Those partials are bundled
   // by LightningCSS, so Eleventy must not also emit them as standalone pages.
